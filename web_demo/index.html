@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduNext AI Learning Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .domains {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .domain-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .domain-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .domain-card.school { border-color: #4facfe; }
+        .domain-card.exam { border-color: #43e97b; }
+        .domain-card.programming { border-color: #fa709a; }
+        .domain-card.ai { border-color: #a8edea; }
+        
+        .domain-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        .domain-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .domain-subtitle {
+            color: #666;
+            font-size: 1rem;
+        }
+        
+        .api-section {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+        
+        .api-section h3 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .api-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .api-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: transform 0.2s ease;
+        }
+        
+        .api-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .result {
+            background: #e8f5e8;
+            border: 1px solid #4caf50;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .result.show {
+            display: block;
+        }
+        
+        .result pre {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 0.9rem;
+        }
+        
+        .status {
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+        
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 EduNext AI Learning Hub</h1>
+            <p>AI-Powered Learning Platform with Flutter Frontend & FastAPI Backend</p>
+        </div>
+        
+        <div class="content">
+            <div class="status success" id="status">
+                ✅ Backend API is running on http://localhost:8000
+            </div>
+            
+            <h2 style="text-align: center; margin-bottom: 30px; color: #333;">
+                Choose Your Learning Domain
+            </h2>
+            
+            <div class="domains">
+                <div class="domain-card school" onclick="testLesson()">
+                    <div class="domain-icon">📘</div>
+                    <div class="domain-title">School Education</div>
+                    <div class="domain-subtitle">NCERT 6-12 Curriculum</div>
+                </div>
+                
+                <div class="domain-card exam" onclick="testQuiz()">
+                    <div class="domain-icon">🏛️</div>
+                    <div class="domain-title">Government Exams</div>
+                    <div class="domain-subtitle">SSC, UPSC Preparation</div>
+                </div>
+                
+                <div class="domain-card programming" onclick="testTutor()">
+                    <div class="domain-icon">💻</div>
+                    <div class="domain-title">Programming</div>
+                    <div class="domain-subtitle">C, Python, Java</div>
+                </div>
+                
+                <div class="domain-card ai" onclick="testTutor()">
+                    <div class="domain-icon">🤖</div>
+                    <div class="domain-title">AI/ML Courses</div>
+                    <div class="domain-subtitle">Machine Learning</div>
+                </div>
+            </div>
+            
+            <div class="api-section">
+                <h3>🧪 Test API Endpoints</h3>
+                <div class="api-buttons">
+                    <button class="api-btn" onclick="testLesson()">Test Lesson API</button>
+                    <button class="api-btn" onclick="testQuiz()">Test Quiz API</button>
+                    <button class="api-btn" onclick="testTutor()">Test Tutor API</button>
+                    <button class="api-btn" onclick="testHealth()">Test Health Check</button>
+                </div>
+                
+                <div class="result" id="result">
+                    <h4>API Response:</h4>
+                    <pre id="response"></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:8000';
+        
+        async function testLesson() {
+            showResult('Testing Lesson API...');
+            try {
+                const response = await fetch(`${API_BASE}/api/lesson`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        board: 'NCERT',
+                        class_or_exam: 'Class 10',
+                        subject: 'Math',
+                        chapter: 'Quadratic Equations',
+                        level: 'beginner',
+                        user_id: 'web_demo'
+                    })
+                });
+                
+                const data = await response.json();
+                showResult('✅ Lesson API Success!', data);
+            } catch (error) {
+                showResult('❌ Lesson API Error:', error.message);
+            }
+        }
+        
+        async function testQuiz() {
+            showResult('Testing Quiz API...');
+            try {
+                const response = await fetch(`${API_BASE}/api/quiz`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        topic: 'Algebra',
+                        level: 'beginner',
+                        n: 5,
+                        user_id: 'web_demo'
+                    })
+                });
+                
+                const data = await response.json();
+                showResult('✅ Quiz API Success!', data);
+            } catch (error) {
+                showResult('❌ Quiz API Error:', error.message);
+            }
+        }
+        
+        async function testTutor() {
+            showResult('Testing Tutor API...');
+            try {
+                const response = await fetch(`${API_BASE}/api/tutor`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        message: 'Explain quadratic equations',
+                        user_id: 'web_demo'
+                    })
+                });
+                
+                const data = await response.json();
+                showResult('✅ Tutor API Success!', data);
+            } catch (error) {
+                showResult('❌ Tutor API Error:', error.message);
+            }
+        }
+        
+        async function testHealth() {
+            showResult('Testing Health Check...');
+            try {
+                const response = await fetch(`${API_BASE}/health`);
+                const data = await response.json();
+                showResult('✅ Health Check Success!', data);
+            } catch (error) {
+                showResult('❌ Health Check Error:', error.message);
+            }
+        }
+        
+        function showResult(title, data) {
+            const resultDiv = document.getElementById('result');
+            const responsePre = document.getElementById('response');
+            
+            responsePre.textContent = title + '\n\n' + JSON.stringify(data, null, 2);
+            resultDiv.classList.add('show');
+            
+            // Scroll to result
+            resultDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Test connection on page load
+        window.onload = function() {
+            testHealth();
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: edunext
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+      - POSTGRES_URL=postgresql://postgres:postgres@postgres:5432/edunext
+      - GEMINI_API_KEY=AIzaSyAwuUyMnOeuZa3QytLbGcjarA--_dgVHCc
+      - GEMINI_MODEL=gemini-1.5-flash
+      - DEV_MODE=true
+      - FASTAPI_HOST=0.0.0.0
+      - FASTAPI_PORT=8000
+      - FREE_TIER_DAILY_CALLS=100
+      - CACHE_LESSON_TTL=2592000
+      - CACHE_QUIZ_TTL=604800
+      - TUTOR_SESSION_TTL=86400
+    depends_on:
+      - redis
+      - postgres
+    volumes:
+      - ./backend:/app
+    command: python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+volumes:
+  redis_data:
+  postgres_data:
